@@ -45,6 +45,10 @@ Extensions follow the structure of the [Inkdex contributing guidelines](https://
 - Only `makeRequest` sends requests, and parsers never do.
 - The ID of a title must never change, or users lose it from their library.
 
+## Front page
+
+New extensions show up on the page by themselves. To show what one can do when it is opened, add a few short lines to `FEATURES` in `site/script.js`, and a section with its name to the README.
+
 ## Only on a phone
 
 Paperback does some things differently from the tests:

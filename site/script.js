@@ -5,6 +5,22 @@
 const repositoryUrl = new URL("0.9/stable", document.baseURI).href;
 const sourceUrl = "https://github.com/zedw/paperback-extensions";
 
+// What the page shows when an extension is opened. The rest comes from the published list.
+const FEATURES = {
+  AsuraScans: [
+    "18 rows for the home page, which you can hide and reorder",
+    "Search by genre, status, author, and more",
+    "Faster library updates, by skipping titles without new chapters",
+    "Optional sign-in for bookmarks and locked chapters, not tested with a real account yet",
+  ],
+  Goodreads: [
+    "Updates your shelves while you read",
+    "Tags, and ratings in quarter stars",
+    "Syncs shelves and tags with your collections",
+    "Tracking needs an account, and hasn't been tested with a real one yet",
+  ],
+};
+
 const hint = document.querySelector("#hint");
 
 document.querySelector("#copy").addEventListener("click", async () => {
@@ -27,18 +43,31 @@ function createExtension({ id, name, description, version, icon }) {
   const installData = btoa(JSON.stringify([[id, repositoryUrl]]));
   const section = name.toLowerCase().replaceAll(" ", "-");
 
+  const features = (FEATURES[id] ?? []).map((textContent) => createElement("li", { textContent }));
+
   return createElement("li", {}, [
-    createElement("img", { src: `${repositoryUrl}/${id}/static/${icon}`, alt: "" }),
-    createElement("h3", { textContent: name }),
-    createElement("p", { className: "version", textContent: `Version ${version}` }),
-    createElement("p", { className: "description", textContent: description }),
-    createElement("p", { className: "links" }, [
-      createElement("a", {
-        href: `paperback://installExtensions?data=${installData}`,
-        textContent: "Install only this one",
-      }),
-      createElement("a", { href: `${sourceUrl}#${section}`, textContent: "What it can do" }),
+    createElement("details", {}, [
+      createElement("summary", {}, [
+        createElement("img", { src: `${repositoryUrl}/${id}/static/${icon}`, alt: "" }),
+        createElement("div", {}, [
+          createElement("h2", { textContent: name }),
+          createElement("p", { textContent: description }),
+        ]),
+      ]),
+      createElement("div", { className: "details" }, [
+        createElement("ul", {}, features),
+        createElement("p", {}, [
+          `Version ${version} · `,
+          createElement("a", { href: `${sourceUrl}#${section}`, textContent: "All details" }),
+        ]),
+      ]),
     ]),
+    createElement("a", {
+      className: "install",
+      href: `paperback://installExtensions?data=${installData}`,
+      textContent: "Install",
+      ariaLabel: `Install ${name}`,
+    }),
   ]);
 }
 
