@@ -29,13 +29,13 @@ Add the address it prints as an extension repository in Paperback. The phone has
 
 ## Folders
 
-| Path              | Content                                                        |
-| ----------------- | -------------------------------------------------------------- |
-| `src/<Extension>` | One extension, with its version and name in `pbconfig.ts`      |
-| `src/tests`       | The tests of each extension                                    |
-| `site`            | The front page, which lists the published extensions by itself |
-| `scripts`         | The preview of the front page, and the check of the versions   |
-| `.github`         | Checks, publishing, updates of dependencies, and issue forms   |
+| Path              | Content                                                          |
+| ----------------- | ---------------------------------------------------------------- |
+| `src/<Extension>` | One extension, with its version and name in `pbconfig.ts`        |
+| `src/tests`       | The tests of each extension                                      |
+| `site`            | The front page, which lists the published extensions by itself   |
+| `scripts`         | Publishing, the preview of the front page, and the version check |
+| `.github`         | Checks, publishing, updates of dependencies, and issue forms     |
 
 ## Code
 
@@ -85,7 +85,7 @@ The links must stay the same, because users have them in the app. GitHub doesn't
 
 ## First time on GitHub
 
-1. Create the public repository `paperback-extensions` without any files.
+1. Create the repository `paperback-extensions` without any files, and with SHA-256 as its hash algorithm, like this project. GitHub Pages needs it to be public on a free account.
 2. Push both branches, `0.9/stable` first, so that it becomes the default branch.
 3. When the first publishing is done, choose the branch `gh-pages` and the folder `/ (root)` in **Settings → Pages**.
 4. Open the front page, and add the extensions on a phone.

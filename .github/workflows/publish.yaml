@@ -45,21 +45,5 @@ jobs:
         run: npm pkg set "name=Zedw Extensions (0.9 testing)"
       - name: Bundle Extensions
         run: npm run bundle -- --noTests
-      - name: Publish Extensions
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: bundles
-          destination_dir: ${{ github.ref_name }}
-          user_name: "github-actions[bot]"
-          user_email: "github-actions[bot]@users.noreply.github.com"
-      - name: Publish Front Page
-        if: github.ref_name == '0.9/stable'
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: site
-          # The extensions are in folders next to it
-          keep_files: true
-          user_name: "github-actions[bot]"
-          user_email: "github-actions[bot]@users.noreply.github.com"
+      - name: Publish
+        run: bash scripts/publish.sh "$GITHUB_REF_NAME"
