@@ -1,0 +1,177 @@
+<!doctype html>
+<!--
+SPDX-FileCopyrightText: 2026 zedw
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>zedw Extensions for Paperback</title>
+    <meta
+      name="description"
+      content="Unofficial extensions for Paperback 0.9 on iPhone and iPad. Read comics and novels, and track your reading."
+    />
+    <meta property="og:title" content="zedw Extensions for Paperback" />
+    <meta
+      property="og:description"
+      content="Read comics and novels, and track your reading, in Paperback 0.9."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff4a36'/%3E%3Cpath d='M9 9h14v3L14 21h9v3H9v-3l9-9H9z' fill='%23111'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="intro">
+        <h1>Read and track more in Paperback</h1>
+        <p>Free extensions by zedw for Paperback 0.9 on iPhone and iPad.</p>
+        <div class="actions">
+          <a class="button" id="add" href="0.9/stable/">Add to Paperback</a>
+          <button class="button plain" id="copy" type="button">Copy the link</button>
+        </div>
+        <p class="hint" id="hint" role="status">Open this page on the device that has Paperback.</p>
+      </div>
+
+      <svg viewBox="0 0 600 560" role="img" aria-label="A phone that shows the pages of a comic">
+        <defs>
+          <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse">
+            <circle cx="4.5" cy="4.5" r="2.2" fill="#111" />
+          </pattern>
+          <clipPath id="screen"><rect x="196" y="52" width="208" height="456" rx="24" /></clipPath>
+          <clipPath id="sky"><rect x="208" y="66" width="184" height="138" /></clipPath>
+          <clipPath id="face"><path d="M208 214h184v96l-184 34z" /></clipPath>
+          <clipPath id="dash"><path d="M208 354l184-34v174H208z" /></clipPath>
+        </defs>
+
+        <g stroke="#111" stroke-width="6" stroke-linejoin="round">
+          <g transform="rotate(-17 110 300)">
+            <rect x="22" y="180" width="172" height="250" fill="#fff" />
+            <path d="M38 196h140v92H38z" fill="url(#dots)" />
+            <path d="M38 304h62v110H38zM114 304h64v110h-64z" fill="#fff" />
+            <path d="M38 414l62-110v110z" fill="#111" />
+          </g>
+          <g transform="rotate(15 500 260)">
+            <rect x="408" y="130" width="172" height="250" fill="#fff" />
+            <path d="M424 146h140v66H424z" fill="#111" />
+            <path d="M424 228h140v136H424z" fill="#fff" />
+            <path d="M424 364l70-86 32 40 38-30v76z" fill="url(#dots)" />
+          </g>
+        </g>
+
+        <g transform="rotate(-5 300 280)">
+          <rect x="196" y="58" width="222" height="470" rx="36" fill="#111" opacity=".28" />
+          <rect x="184" y="40" width="232" height="480" rx="36" fill="#111" />
+          <g clip-path="url(#screen)">
+            <path d="M196 52h208v456H196z" fill="#fff" />
+            <g clip-path="url(#sky)">
+              <path d="M208 66h184v138H208z" fill="#ff4a36" />
+              <circle cx="338" cy="116" r="32" fill="#fff" />
+              <path d="M208 204v-44l42-46 34 34 26-22 82 78z" fill="#111" />
+              <path d="M250 114l18 18-12 8-10-6-12 10-8-4z" fill="#fff" />
+            </g>
+            <g clip-path="url(#face)">
+              <path d="M208 214h184v130H208z" fill="#fff" />
+              <path d="M208 214h184v26l-184 14z" fill="url(#dots)" />
+              <path d="M226 290c26-40 92-52 146-14-34 32-100 40-146 14z" fill="#fff" />
+              <circle cx="304" cy="277" r="25" fill="#111" />
+              <circle cx="304" cy="277" r="13" fill="#ff4a36" />
+              <circle cx="313" cy="267" r="7" fill="#fff" />
+              <path d="M218 292c24-46 98-62 162-18-60-26-122-20-162 18z" fill="#111" />
+              <path d="M232 246c40-24 90-26 136-10-46-6-92-2-136 10z" fill="#111" />
+            </g>
+            <g clip-path="url(#dash)">
+              <path d="M208 320h184v174H208z" fill="#fff" />
+              <path
+                d="M300 420L200 330l30-14zM300 420l-30-120 34-4zM300 420l40-124 26 6zM300 420l100-76v24zM300 420l104-20v18zM300 420l100 40-8 24zM300 420l44 80h-28zM300 420l-26 80h-26zM300 420l-96 60-6-28zM300 420l-104 6v-26z"
+                fill="#111"
+              />
+              <path
+                d="M300 372l13 25 28-11-9 28 27 12-27 11 7 29-27-10-13 26-14-26-27 9 9-28-27-12 27-12-8-27 27 10z"
+                fill="#ff4a36"
+                stroke="#111"
+                stroke-width="5"
+              />
+              <path d="M293 396h14l-3 32h-8zM295 434h10v10h-10z" fill="#111" />
+            </g>
+            <g fill="none" stroke="#111" stroke-width="5">
+              <path d="M208 66h184v138H208zM208 214h184v96l-184 34zM208 354l184-34v174H208z" />
+            </g>
+          </g>
+        </g>
+      </svg>
+    </header>
+
+    <main>
+      <section>
+        <h2>The extensions</h2>
+        <ul class="extensions" id="extensions">
+          <li>
+            <p>See <a href="0.9/stable/">the list of extensions</a>.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="steps">
+        <h2>How to add them</h2>
+        <ol>
+          <li>
+            <h3>Add the repository</h3>
+            <p>
+              Tap “Add to Paperback” on your iPhone or iPad. If nothing opens, copy the link and add
+              it as an extension repository in the app.
+            </p>
+          </li>
+          <li>
+            <h3>Install what you want</h3>
+            <p>Pick the extensions from the list in Paperback.</p>
+          </li>
+          <li>
+            <h3>Stay up to date</h3>
+            <p>New versions show up in the app, so you don’t have to come back here.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="notes">
+        <h2>Good to know</h2>
+        <dl>
+          <div>
+            <dt>Unofficial</dt>
+            <dd>
+              These extensions aren’t made or approved by Paperback, or by the websites they
+              support. They can stop working when a website changes.
+            </dd>
+          </div>
+          <div>
+            <dt>Your account stays yours</dt>
+            <dd>
+              Signing in is optional and happens on the website itself. The extensions never see
+              your password, and only send data to the website they are for.
+            </dd>
+          </div>
+          <div>
+            <dt>Still new</dt>
+            <dd>
+              Signing in and locked chapters haven’t been tested with a real account yet.
+              <a href="https://github.com/zedw/paperback-extensions/issues">Report a problem</a> if
+              something doesn’t work.
+            </dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+
+    <footer>
+      <a href="https://github.com/zedw/paperback-extensions">Source code</a>
+      <a href="0.9/stable/">All details</a>
+      <a href="0.9/testing/">Test versions</a>
+      <a href="https://paperback.moe">Paperback</a>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>

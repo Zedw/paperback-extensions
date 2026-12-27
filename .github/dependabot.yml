@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 zedw
+#
+# SPDX-License-Identifier: CC0-1.0
+
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    target-branch: "0.9/testing"
+    schedule:
+      interval: weekly
+    ignore:
+      # npm marks an older version as the latest one, so these are updated by hand
+      - dependency-name: "@paperback/*"
+    groups:
+      dependencies:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: "0.9/testing"
+    schedule:
+      interval: weekly

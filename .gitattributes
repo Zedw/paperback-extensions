@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 zedw
+#
+# SPDX-License-Identifier: CC0-1.0
+
+# The formatter expects the same line endings on every computer
+* text=auto eol=lf
+*.png binary
