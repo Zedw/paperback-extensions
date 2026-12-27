@@ -23,7 +23,7 @@ jobs:
           # The versions are compared with those of an older commit
           fetch-depth: 0
       - name: Set Up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
