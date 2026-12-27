@@ -1,11 +1,11 @@
 <!--
 SPDX-FileCopyrightText: 2026 The Inkdex maintainers
-SPDX-FileCopyrightText: 2026 zedw
+SPDX-FileCopyrightText: 2026 Zedw
 
 SPDX-License-Identifier: CC-BY-SA-4.0
 -->
 
-# zedw Extensions for Paperback
+# Zedw Extensions for Paperback
 
 Unofficial extensions for [Paperback](https://paperback.moe) 0.9 on iPhone and iPad.
 
@@ -22,7 +22,7 @@ If the button on the page doesn't open Paperback, add this link as an extension 
 https://zedw.github.io/paperback-extensions/0.9/stable
 ```
 
-Something doesn't work? [Report a problem](https://github.com/zedw/paperback-extensions/issues/new/choose).
+Something doesn't work? [Report a problem](https://github.com/Zedw/paperback-extensions/issues/new/choose).
 
 ## Asura Scans
 

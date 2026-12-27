@@ -1,5 +1,5 @@
 <!--
-SPDX-FileCopyrightText: 2026 zedw
+SPDX-FileCopyrightText: 2026 Zedw
 
 SPDX-License-Identifier: CC-BY-SA-4.0
 -->

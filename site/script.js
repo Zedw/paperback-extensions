@@ -1,9 +1,9 @@
-// SPDX-FileCopyrightText: 2026 zedw
+// SPDX-FileCopyrightText: 2026 Zedw
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 const repositoryUrl = new URL("0.9/stable", document.baseURI).href;
-const sourceUrl = "https://github.com/zedw/paperback-extensions";
+const sourceUrl = "https://github.com/Zedw/paperback-extensions";
 
 // What the page shows when an extension is opened. The rest comes from the published list.
 const FEATURES = {

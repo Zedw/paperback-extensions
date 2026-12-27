@@ -1,5 +1,5 @@
 # SPDX-FileCopyrightText: 2026 The Inkdex maintainers
-# SPDX-FileCopyrightText: 2026 zedw
+# SPDX-FileCopyrightText: 2026 Zedw
 #
 # SPDX-License-Identifier: CC0-1.0
 
@@ -42,7 +42,7 @@ jobs:
       - name: Mark as Testing
         if: github.ref_name == '0.9/testing'
         # The app shows this name, so both lists can be told apart
-        run: npm pkg set "name=zedw Extensions (0.9 testing)"
+        run: npm pkg set "name=Zedw Extensions (0.9 testing)"
       - name: Bundle Extensions
         run: npm run bundle -- --noTests
       - name: Publish Extensions

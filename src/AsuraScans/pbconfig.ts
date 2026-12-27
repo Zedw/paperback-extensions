@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 The Inkdex maintainers
-// SPDX-FileCopyrightText: 2026 zedw
+// SPDX-FileCopyrightText: 2026 Zedw
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
@@ -14,7 +14,7 @@ export default {
   name: "Asura Scans",
   description:
     "Read comics and novels from asurascans.com, and sync your progress with your bookmarks.",
-  version: "1.2.1",
+  version: "1.2.2",
   icon: "icon.png",
   language: "en",
   contentRating: ContentRating.EVERYONE,
@@ -27,5 +27,5 @@ export default {
     SourceIntents.SETTINGS_FORM_PROVIDING,
   ],
   badges: [ContentFormatBadge.Webtoon, ContentReleaseSpeedBadge.Fast, ContentSourceBadge.Scanlator],
-  developers: [{ name: "zedw" }],
+  developers: [{ name: "Zedw" }],
 } satisfies ExtensionInfo;

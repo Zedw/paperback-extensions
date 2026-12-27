@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 The Inkdex maintainers
-// SPDX-FileCopyrightText: 2026 zedw
+// SPDX-FileCopyrightText: 2026 Zedw
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
@@ -8,7 +8,7 @@ import { ContentRating, SourceIntents, type ExtensionInfo } from "@paperback/typ
 export default {
   name: "Goodreads",
   description: "Track what you read on goodreads.com, and manage your shelves, tags, and ratings.",
-  version: "1.0.6",
+  version: "1.0.7",
   icon: "icon.png",
   language: "en",
   contentRating: ContentRating.EVERYONE,
@@ -21,5 +21,5 @@ export default {
     SourceIntents.SETTINGS_FORM_PROVIDING,
   ],
   badges: [],
-  developers: [{ name: "zedw" }],
+  developers: [{ name: "Zedw" }],
 } satisfies ExtensionInfo;
