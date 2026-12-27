@@ -1,0 +1,60 @@
+<!doctype html>
+<!--
+SPDX-FileCopyrightText: 2026 Zedw
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zedw Extensions for Paperback</title>
+    <meta
+      name="description"
+      content="Unofficial extensions for Paperback 0.9 on iPhone and iPad. Read comics and novels, and track your reading."
+    />
+    <meta property="og:title" content="Zedw Extensions for Paperback" />
+    <meta
+      property="og:description"
+      content="Read comics and novels, and track your reading, in Paperback 0.9."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff4a36'/%3E%3Cpath d='M9 9h14v3L14 21h9v3H9v-3l9-9H9z' fill='%23111'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Zedw extensions</h1>
+      <p class="intro">
+        A small set of extensions for Paperback 0.9. Few on purpose, so each one gets looked after.
+      </p>
+      <p class="actions">
+        <a class="button" id="add" href="0.9/stable/">Add to Paperback</a>
+        <button id="copy" type="button">Copy link</button>
+      </p>
+      <p id="hint" role="status"></p>
+
+      <ul id="extensions">
+        <li class="fallback"><a href="0.9/stable/">Show the extensions</a></li>
+      </ul>
+
+      <footer>
+        <p>
+          Unofficial, and not made by Paperback or the websites. Open this page on your iPhone or
+          iPad. If a button does nothing, copy the link and add it as a repository in the app.
+        </p>
+        <p>
+          <a href="https://github.com/Zedw/paperback-extensions/issues/new/choose"
+            >Report a problem</a
+          >
+          <a href="https://github.com/Zedw/paperback-extensions">Source code</a>
+          <a href="0.9/testing/">Test versions</a>
+        </p>
+      </footer>
+    </main>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
