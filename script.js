@@ -5,22 +5,6 @@
 const repositoryUrl = new URL("0.9/stable", document.baseURI).href;
 const sourceUrl = "https://github.com/Zedw/paperback-extensions";
 
-// What the page shows when an extension is opened. The rest comes from the published list.
-const FEATURES = {
-  AsuraScans: [
-    "18 rows for the home page, which you can hide and reorder",
-    "Search by genre, status, author, and more",
-    "Faster library updates, by skipping titles without new chapters",
-    "Optional sign-in for bookmarks and locked chapters, not tested with a real account yet",
-  ],
-  Goodreads: [
-    "Updates your shelves while you read",
-    "Tags, and ratings in quarter stars",
-    "Syncs shelves and tags with your collections",
-    "Tracking needs an account, and hasn't been tested with a real one yet",
-  ],
-};
-
 const hint = document.querySelector("#hint");
 
 document.querySelector("#copy").addEventListener("click", async () => {
@@ -38,12 +22,22 @@ function createElement(tag, properties, children = []) {
   return element;
 }
 
+// Shows the list between these comments in the README of the extension
+async function addFeatures(list, id) {
+  const response = await fetch(`${repositoryUrl}/${id}/README.md`);
+  if (!response.ok) return;
+  const [, text = ""] = /<!-- site -->(.*?)<!-- \/site -->/s.exec(await response.text()) ?? [];
+  for (const [, textContent] of text.matchAll(/^- (.+)$/gm)) {
+    list.append(createElement("li", { textContent }));
+  }
+}
+
 function createExtension({ id, name, description, version, icon }) {
   // The same format as the links of the page that Paperback generates
   const installData = btoa(JSON.stringify([[id, repositoryUrl]]));
-  const section = name.toLowerCase().replaceAll(" ", "-");
-
-  const features = (FEATURES[id] ?? []).map((textContent) => createElement("li", { textContent }));
+  const features = createElement("ul", {});
+  // The extension can still be installed without them
+  addFeatures(features, id).catch(console.error);
 
   return createElement("li", {}, [
     createElement("details", {}, [
@@ -55,10 +49,13 @@ function createExtension({ id, name, description, version, icon }) {
         ]),
       ]),
       createElement("div", { className: "details" }, [
-        createElement("ul", {}, features),
+        features,
         createElement("p", {}, [
           `Version ${version} · `,
-          createElement("a", { href: `${sourceUrl}#${section}`, textContent: "All details" }),
+          createElement("a", {
+            href: `${sourceUrl}/blob/0.9/stable/src/${id}/README.md`,
+            textContent: "All details",
+          }),
         ]),
       ]),
     ]),
