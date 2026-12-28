@@ -231,9 +231,13 @@ export class GoodreadsExtension implements ExtensionImpl<typeof pbconfig> {
   }
 
   async getMangaProgress(sourceManga: SourceManga): Promise<MangaProgress | undefined> {
-    const { shelf, rating } = await getBookStatus(sourceManga.mangaId);
     const lastRead = getLastReadChapter(sourceManga.mangaId);
-    if (!shelf && !lastRead) return undefined;
+    // The app can't handle errors here, and the last read chapter is known without the website
+    const status = await getBookStatus(sourceManga.mangaId).catch((error: unknown) => {
+      console.error(`Failed to load the shelf of ${sourceManga.mangaId}: ${String(error)}`);
+      return undefined;
+    });
+    if (!status?.shelf && !lastRead) return undefined;
 
     const chapNum = lastRead?.chapter ?? 0;
     return {
@@ -246,7 +250,7 @@ export class GoodreadsExtension implements ExtensionImpl<typeof pbconfig> {
         volume: lastRead?.volume,
       },
       lastReadTime: lastRead && new Date(lastRead.time),
-      userRating: rating || undefined,
+      userRating: status?.rating || undefined,
     };
   }
 

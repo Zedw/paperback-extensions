@@ -619,6 +619,18 @@ function registerOfflineTests(suite: TestSuite): void {
     );
   });
 
+  suite.test("shows no progress when the website fails", async () => {
+    await withFakeServer(
+      ({ url }) => (url.endsWith("/auth/refresh") ? session(HOUR) : { status: 500 }),
+      async (requests) => {
+        await refreshSession("refresh-0");
+        requests.length = 0;
+        expect(await AsuraScans.getMangaProgress(manga("a"))).to.equal(undefined);
+        expect(requests.length).to.be.greaterThan(0);
+      },
+    );
+  });
+
   suite.test("saves the progress form", async () => {
     await withFakeServer(
       () => ({ body: { data: [{ series: { id: 9, slug: "form" }, status: "reading" }] } }),

@@ -14,7 +14,7 @@ export default {
   name: "Asura Scans",
   description:
     "Read comics and novels from asurascans.com, and sync your progress with your bookmarks.",
-  version: "1.0.0",
+  version: "1.0.1",
   icon: "icon.png",
   language: "en",
   contentRating: ContentRating.EVERYONE,

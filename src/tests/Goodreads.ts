@@ -27,6 +27,7 @@ import {
 } from "../Goodreads/network.js";
 import { parseBookList, parseSearchResults } from "../Goodreads/parsers.js";
 import sourceInfo from "../Goodreads/pbconfig.js";
+import { getBookStatus } from "../Goodreads/utils.js";
 import { IS_OFFLINE } from "./offline.js";
 import { registerDefaultInitialisationTests, registerDefaultTests, TestSuite } from "./suite.js";
 
@@ -437,7 +438,16 @@ function registerAccountTests(suite: TestSuite) {
       request.url.endsWith("/authenticate")
         ? [{ url: request.url, headers: {}, status: 401, cookies: [] }, new ArrayBuffer(0)]
         : scheduleRequest(request);
-    await expectError(Goodreads.getMangaProgress(createTitle("1")), "Not signed in");
+    await expectError(getBookStatus("1"), "Not signed in");
+  });
+
+  test("progress: shows the last read chapter when Goodreads fails", async (goodreads) => {
+    await Goodreads.processChapterReadActionQueue([createAction(12, 2)]);
+    goodreads.isBroken = true;
+    const progress = await Goodreads.getMangaProgress(createTitle("1"));
+    expect(progress?.lastReadChapter.chapNum).to.equal(12);
+    expect(progress?.userRating).to.equal(undefined);
+    expect(await Goodreads.getMangaProgress(createTitle("2"))).to.equal(undefined);
   });
 
   test("network: asks again when Goodreads doesn't answer", async (goodreads) => {

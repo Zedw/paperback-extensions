@@ -8,7 +8,7 @@ import { ContentRating, SourceIntents, type ExtensionInfo } from "@paperback/typ
 export default {
   name: "Goodreads",
   description: "Track what you read on goodreads.com, and manage your shelves, tags, and ratings.",
-  version: "1.0.1",
+  version: "1.0.2",
   icon: "icon.png",
   language: "en",
   contentRating: ContentRating.EVERYONE,

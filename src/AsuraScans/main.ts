@@ -400,7 +400,14 @@ export class AsuraScansExtension implements ExtensionImpl<typeof pbconfig> {
   async getMangaProgress(sourceManga: SourceManga): Promise<MangaProgress | undefined> {
     if (!getSession() || sourceManga.mangaId.startsWith(NOVEL_ID_PREFIX)) return undefined;
 
-    const bookmark = await this.getBookmark(sourceManga);
+    let bookmark: Bookmark;
+    try {
+      bookmark = await this.getBookmark(sourceManga);
+    } catch (error) {
+      // The app can't handle errors here, and the comic can be read without its progress
+      console.error(`Failed to load the progress of ${sourceManga.mangaId}: ${String(error)}`);
+      return undefined;
+    }
     if (!bookmark.lastReadChapter) return undefined;
 
     return {
