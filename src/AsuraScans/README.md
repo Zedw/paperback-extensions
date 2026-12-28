@@ -21,6 +21,6 @@ An extension for [asurascans.com](https://asurascans.com). [Add it to Paperback]
 
 - **Home:** 18 rows to choose from, like the latest updates, trending, and novels. They can be hidden, reordered, and shown in another layout.
 - **Search:** Finds comics and novels, with filters for format, status, type, genres, chapters, author, and artist.
-- **Library updates:** The list of latest updates shows which comics can be skipped, instead of a request for every comic. Titles can also be skipped by status or unread chapters.
-- **Account:** Signing in is optional, and syncs the progress of comics with the bookmarks of the website. This follows how other projects use the API.
+- **Library updates:** Comics without new chapters are skipped, which makes updates faster. Titles can also be skipped by status or unread chapters.
+- **Account:** Signing in is optional, and syncs the progress of comics with the bookmarks of the website.
 - **Locked chapters:** Early access and paid chapters can be listed with a 🔒, and open when the account that is signed in has access to them. Scrambled pages are put back in order.
