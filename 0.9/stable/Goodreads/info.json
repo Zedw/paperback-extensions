@@ -1,1 +1,1 @@
-{"name":"Goodreads","description":"Track what you read on goodreads.com, and manage your shelves, tags, and ratings.","version":"1.0.1","icon":"icon.png","language":"en","contentRating":"SAFE","capabilities":[16,4,8,2,64,32],"badges":[],"developers":[{"name":"Zedw"}],"id":"Goodreads"}
+{"name":"Goodreads","description":"Track what you read on goodreads.com, and manage your shelves, tags, and ratings.","version":"1.0.2","icon":"icon.png","language":"en","contentRating":"SAFE","capabilities":[16,4,8,2,64,32],"badges":[],"developers":[{"name":"Zedw"}],"id":"Goodreads"}
