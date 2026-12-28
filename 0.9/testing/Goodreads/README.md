@@ -1,7 +1,7 @@
 <!--
 SPDX-FileCopyrightText: 2026 Zedw
 
-SPDX-License-Identifier: CC-BY-SA-4.0
+SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
 # Goodreads
