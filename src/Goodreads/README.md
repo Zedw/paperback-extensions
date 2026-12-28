@@ -13,7 +13,7 @@ An extension for [goodreads.com](https://www.goodreads.com). [Add it to Paperbac
 - Updates your shelves while you read
 - Tags, and ratings in quarter stars
 - Syncs shelves and tags with your collections
-- Tracking needs an account, and hasn't been tested with a real one yet
+- Tracking needs an account
 
 <!-- /site -->
 
@@ -27,8 +27,6 @@ An extension for [goodreads.com](https://www.goodreads.com). [Add it to Paperbac
 - **Details:** Shows the ratings, contributors, and other volumes of a series.
 
 ## Limits
-
-The account features haven't been tested with a real account. Other limits:
 
 - Goodreads tracks volumes, not chapters. The last read chapter is only saved in the app. Chapters without a volume number shelve the linked book.
 - Link a title to a volume of the edition you want to track, as every edition can have its own series.
