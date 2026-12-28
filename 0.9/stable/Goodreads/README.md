@@ -33,4 +33,3 @@ An extension for [goodreads.com](https://www.goodreads.com). [Add it to Paperbac
 - Taking a book off its shelf also deletes its rating, review, and tags. This applies to the form and to collections.
 - A search by title shows 5 results, as Goodreads refuses other searches from apps. Genres only have more than one page when signed in.
 - Goodreads sometimes checks that you are not a bot. Paperback then asks you to open the website.
-- There is no official API. The extension uses the one of the website, which can change at any time.
