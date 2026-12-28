@@ -49,6 +49,8 @@ export const mainInterceptor = new MainInterceptor("main");
 const SESSION_KEY = "session";
 // The website sets this short-lived cookie by itself, and refuses requests with an outdated one
 const TOKEN_COOKIE = "jwt_token";
+// Proves that the bot check was passed
+const BOT_CHECK_COOKIE = "aws-waf-token";
 
 // The storage of Paperback's own interceptor isn't secure and drops cookies without an expiry date,
 // which would sign the user out when the app restarts
@@ -81,6 +83,11 @@ class SessionInterceptor extends CookieStorageInterceptor {
       ...cookies.filter(({ domain }) => /(^|\.)goodreads\.com$/i.test(domain)),
     ];
     this.save();
+  }
+
+  // The page of a bot check can be signed out, and its other cookies would replace the session
+  addBotCheckCookies(cookies: Cookie[]): void {
+    this.addCookies(cookies.filter(({ name }) => name === BOT_CHECK_COOKIE));
   }
 
   clear(): void {
@@ -116,8 +123,12 @@ export async function makeRequest(request: Request): Promise<string> {
         url: request.url,
         method: "GET",
         headers: { "user-agent": await Application.getDefaultUserAgent() },
+        // Without the session, the website covers the page with a request to sign in
+        cookies: Object.fromEntries(
+          sessionInterceptor.cookiesForUrl(request.url).map(({ name, value }) => [name, value]),
+        ),
       },
-      "Goodreads has to check that you are not a bot",
+      "Goodreads has to check that you are not a bot. Open the page and close it once it has loaded, you don't have to sign in there.",
     );
   }
   if (response.status === 401 || /\/(?:user\/sign_in|ap\/signin)/.test(response.url)) {

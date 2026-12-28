@@ -662,7 +662,7 @@ function registerAccountTests(suite: TestSuite) {
   });
 
   suite.test("session: only saves cookies of Goodreads", async () => {
-    await Goodreads.cloudflareBypassCompleted({ url: "", method: "GET" }, [
+    sessionInterceptor.addCookies([
       { name: "session", value: "1", domain: ".goodreads.com" },
       { name: "other", value: "2", domain: ".amazon.com" },
       { name: "fake", value: "3", domain: "notgoodreads.com" },
@@ -676,6 +676,43 @@ function registerAccountTests(suite: TestSuite) {
 
     sessionInterceptor.clear();
     expect(Application.getSecureState("session")).to.equal("[]");
+  });
+
+  suite.test("session: survives a bot check on a page that is signed out", async () => {
+    const application = Application as { scheduleRequest: typeof Application.scheduleRequest };
+    const { scheduleRequest } = application;
+    const domain = "www.goodreads.com";
+    sessionInterceptor.clear();
+    sessionInterceptor.addCookies([
+      { name: "_session_id2", value: "signed-in", domain },
+      { name: "aws-waf-token", value: "outdated", domain: ".goodreads.com" },
+    ]);
+    application.scheduleRequest = async ({ url }) => [
+      { url, headers: { "x-amzn-waf-action": "challenge" }, status: 202, cookies: [] },
+      new ArrayBuffer(0),
+    ];
+    try {
+      const error: unknown = await Goodreads.getMangaDetails("1").catch((e) => e);
+      expect(error).to.be.instanceOf(CloudflareError);
+      const { resolutionRequest } = error as CloudflareError;
+      expect(resolutionRequest.cookies?.["_session_id2"]).to.equal("signed-in");
+
+      await Goodreads.cloudflareBypassCompleted(resolutionRequest, [
+        { name: "_session_id2", value: "signed-out", domain },
+        { name: "aws-waf-token", value: "passed", domain: ".goodreads.com" },
+      ]);
+      const request = await sessionInterceptor.interceptRequest({
+        url: resolutionRequest.url,
+        method: "GET",
+      });
+      expect(request.cookies).to.deep.equal({
+        _session_id2: "signed-in",
+        "aws-waf-token": "passed",
+      });
+    } finally {
+      application.scheduleRequest = scheduleRequest;
+      sessionInterceptor.clear();
+    }
   });
 
   suite.test("lists: read the details from the popup of a cover", async () => {

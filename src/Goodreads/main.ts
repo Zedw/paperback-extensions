@@ -64,7 +64,7 @@ export class GoodreadsExtension implements ExtensionImpl<typeof pbconfig> {
   }
 
   async cloudflareBypassCompleted(_request: Request, cookies: Cookie[]): Promise<void> {
-    sessionInterceptor.addCookies(cookies);
+    sessionInterceptor.addBotCheckCookies(cookies);
   }
 
   async getSettingsForm(): Promise<Form> {
