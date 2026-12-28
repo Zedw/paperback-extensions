@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 The Inkdex maintainers
+# SPDX-FileCopyrightText: 2026 Zedw
+#
+# SPDX-License-Identifier: CC0-1.0
+
+name: Licenses
+
+on:
+  pull_request:
+  push:
+    branches:
+      - "0.9/stable"
+      - "0.9/testing"
+
+permissions:
+  contents: read
+
+jobs:
+  licenses:
+    name: Licenses
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Check Licenses
+        uses: fsfe/reuse-action@v6

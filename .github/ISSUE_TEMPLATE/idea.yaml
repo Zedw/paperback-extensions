@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Zedw
+#
+# SPDX-License-Identifier: CC0-1.0
+
+name: Idea
+description: Suggest a feature or another website
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to have?
+    validations:
+      required: true

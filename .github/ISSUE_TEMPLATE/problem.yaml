@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 Zedw
+#
+# SPDX-License-Identifier: CC0-1.0
+
+name: Problem
+description: Something doesn't work
+body:
+  - type: input
+    id: extension
+    attributes:
+      label: Extension and version
+      placeholder: Asura Scans 1.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: What did you do, and what did you expect? Name the title if it's about one. A screenshot helps.
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Error message
+      description: Copy it from Paperback if there is one. Never post passwords, and remove personal details from logs.
