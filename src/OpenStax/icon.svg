@@ -1,0 +1,11 @@
+<!--
+SPDX-FileCopyrightText: 2026 Zedw
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+<!-- The app needs a PNG, so export this to static/icon.png after a change -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <path fill="#12395b" d="M0 0h1024v1024H0z" />
+  <path fill="#fff" d="M488 344c-72-56-168-80-280-80v432c112 0 208 24 280 80z" />
+  <path fill="#f47641" d="M536 344c72-56 168-80 280-80v432c-112 0-208 24-280 80z" />
+</svg>
